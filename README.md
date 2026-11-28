@@ -1,38 +1,54 @@
 # 🐾 Pet Adoption — Responsive Website
 
-A front-end website that demonstrates a simple pet-adoption journey. Visitors can explore adoption information, choose a pet, submit demo applicant details, view a donation pledge page, contact the project, and read veterinary consultation information.
+A multi-page, front-end pet adoption website built with **HTML5, CSS3, and vanilla JavaScript**. It demonstrates a simple journey from learning about adoption to entering applicant details, choosing a pet, viewing a donation pledge form, contacting the project, and finding veterinary consultation information.
 
-> **Important:** This is an educational front-end project. Forms use browser-side JavaScript and local storage. No real adoption request, payment, or veterinary appointment is submitted or processed.
+> **Project scope:** This is an educational front-end demonstration, not a production adoption service. It has no server, database, authentication, payment gateway, or real submission workflow. Do not enter real payment details or rely on the sample contact/clinic details without independently verifying them.
 
 ## Features
 
-- Responsive layouts for desktop and mobile screens.
-- Adoption information and applicant form with client-side validation.
-- Pet and breed selection with selection validation.
-- Donation pledge demonstration that does not collect payment credentials.
-- Contact form demo with browser-side status messages.
-- Veterinary consultation information with telephone links.
-- Semantic HTML, labelled forms, visible keyboard focus, and reduced-motion support.
+- **Home page:** introductory adoption message and navigation to the other sections.
+- **Adoption information:** explains responsible adoption and provides an applicant-details form with browser validation.
+- **Pet selection:** choose a dog, cat, rabbit, or bird and select a breed. The form requires exactly one pet/breed choice and a confirmation checkbox.
+- **Donation pledge demo:** captures a demo pledge amount and payment-method selection, then displays a confirmation message. It does not process payments.
+- **Contact page:** displays sample contact information and a client-side message form. Messages are not sent to an email address or server.
+- **Veterinary consultation page:** presents sample clinic information with tap-to-call links. Verify details independently before using them.
+- **Responsive styling:** flexible navigation, grid-based cards, and mobile layout adjustments.
+- **Accessibility basics:** semantic page landmarks, page titles, a skip-to-content link, labelled form controls, descriptive pet-image alternatives, visible keyboard focus, and reduced-motion styling.
 
-## Screenshots
+## Pages and navigation
 
-Add genuine browser screenshots to `docs/screenshots/` and embed them here after capturing:
+| File | Purpose |
+|---|---|
+| `index.html` | Home / introduction |
+| `project1.html` | Adoption information and applicant form |
+| `project2.html` | Pet and breed selection |
+| `project3.html` | Donation pledge demonstration |
+| `project4.html` | Contact information and demo contact form |
+| `project5.html` | Veterinary consultation information |
 
-- Home page / hero section
-- Pet selection page
-- Adoption form
-- Donation pledge demo
+## Technology stack
 
-## Built With
+- **HTML5** — page structure, semantic landmarks, and forms
+- **CSS3** — responsive layouts, cards, navigation, focus styles, and reduced-motion support
+- **Vanilla JavaScript** — browser-side form validation, selection checks, and demo feedback
+- **Browser localStorage** — stores the applicant's name and selected pet in the current browser
 
-- **HTML5** — page structure and forms
-- **CSS3** — responsive layout and styling
-- **Vanilla JavaScript** — client-side validation, local storage, and interactions
+No framework, package manager, build tool, or external JavaScript dependency is required.
 
-## Project Structure
+## How the demo behaves
+
+1. The visitor opens the home page and selects **Start Adoption**.
+2. The adoption form validates the required fields and a 10-digit phone number. It stores the applicant's name in browser `localStorage`, then moves to the pet-selection page.
+3. The pet-selection form requires exactly one animal and breed, plus the confirmation checkbox. It stores the selected pet and breed in `localStorage`.
+4. The donation and contact forms display local confirmation messages only; they do not send or persist submissions.
+5. The consultation page displays sample clinic cards and telephone links.
+
+The local storage values remain in that browser until cleared. There is no server-side record, notification, or adoption application processing.
+
+## Repository structure
 
 ```text
-.
+Pet-adoption/
 ├── index.html
 ├── project1.html
 ├── project2.html
@@ -40,47 +56,59 @@ Add genuine browser screenshots to `docs/screenshots/` and embed them here after
 ├── project4.html
 ├── project5.html
 ├── style.css
+├── project.css
+├── project1.css
+├── project2.css
+├── project3.css
+├── project4.css
+├── project5.css
+├── birds.jpeg
+├── cat1.jpeg
+├── contact.jpeg
 ├── dog2.jpg
 ├── dog3.jpg
 ├── dogg.jpeg
-├── cat1.jpeg
 ├── rabbit1.jpeg
-└── birds.jpeg
+├── vet.jpeg
+├── .nojekyll
+└── README.md
 ```
 
-## Run Locally
+The five `project*.css` files are legacy stylesheets in the repository; the current HTML pages link to the shared `style.css`.
 
-No package manager or build step is required.
+## Run locally
+
+No installation or build step is needed.
 
 ```bash
 git clone https://github.com/Naveen022004/Pet-adoption.git
 cd Pet-adoption
 ```
 
-Open `index.html` in a browser, or open the folder in VS Code and use the Live Server extension.
+Open `index.html` directly in a modern browser. Alternatively, open the folder in Visual Studio Code and use the Live Server extension.
 
 ## Deploy with GitHub Pages
 
-The repository contains a root-level `index.html`, so it can be hosted as a static site:
+This is a static website and has a root-level `index.html`, so it is suitable for GitHub Pages.
 
-1. Open the repository's **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select branch `main` and folder `/(root)`.
-4. Save and wait for GitHub Pages to publish the site.
-5. Copy the published URL into the demo link below.
+1. Open **Settings → Pages** in this repository.
+2. Under **Build and deployment**, select **Deploy from a branch**.
+3. Choose branch `main` and folder `/(root)`, then save.
+4. Wait for the Pages deployment to finish and open the published URL shown in the Pages settings.
 
-**Live demo:** Add the GitHub Pages URL here after confirming deployment.
+**Live demo:** The repository has GitHub Pages enabled, but the published site URL could not be independently verified during this README update. Add the confirmed URL here once the deployment is checked.
 
-## Demo and Limitations
+## Limitations and recommended improvements
 
-- **Source code:** [Pet-adoption on GitHub](https://github.com/Naveen022004/Pet-adoption)
-- **Local demo:** Open `index.html` in a modern browser.
-- Form submissions are demonstration-only and are not sent to an adoption agency, payment provider, or clinic.
-
-## Accessibility
-
-The project includes semantic headings, explicit form labels, keyboard focus indicators, a skip-to-content link, descriptive image alternatives, and reduced-motion support. Continue testing with keyboard navigation and a screen reader as the site evolves.
+- Connect adoption and contact forms to a secure backend before collecting real applicant information.
+- Integrate a trusted payment provider before accepting donations; never collect card or banking details in a static form.
+- Replace placeholder contact information and verify veterinary clinic details before publication.
+- Add persistent pet listings, search/filtering, and individual pet profiles.
+- Add automated accessibility and responsive-layout testing.
+- Capture and commit genuine browser screenshots in a `docs/screenshots/` folder.
 
 ## Author
 
-**Naveen Sindhu** · [GitHub](https://github.com/Naveen022004)
+**Naveen Sindhu** · [GitHub profile](https://github.com/Naveen022004)
+
+[View this repository on GitHub](https://github.com/Naveen022004/Pet-adoption)
