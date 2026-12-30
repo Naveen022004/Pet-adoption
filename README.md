@@ -12,7 +12,9 @@ A multi-page, front-end pet adoption website built with **HTML5, CSS3, and vanil
 - **Donation pledge demo:** captures a demo pledge amount and payment-method selection, then displays a confirmation message. It does not process payments.
 - **Contact page:** displays sample contact information and a client-side message form. Messages are not sent to an email address or server.
 - **Veterinary consultation page:** presents sample clinic information with tap-to-call links. Verify details independently before using them.
-- **Responsive styling:** flexible navigation, grid-based cards, and mobile layout adjustments.
+- **Responsive styling:** mobile navigation menu, flexible pet cards, polished forms, and responsive page layouts.
+- **Interactive UI:** animated hero panel, scroll-reveal sections, pet-card selection states, scroll progress, and back-to-top control.
+- **Motion accessibility:** respects the visitor's `prefers-reduced-motion` setting.
 - **Accessibility basics:** semantic page landmarks, page titles, a skip-to-content link, labelled form controls, descriptive pet-image alternatives, visible keyboard focus, and reduced-motion styling.
 
 ## Pages and navigation
@@ -30,7 +32,7 @@ A multi-page, front-end pet adoption website built with **HTML5, CSS3, and vanil
 
 - **HTML5** — page structure, semantic landmarks, and forms
 - **CSS3** — responsive layouts, cards, navigation, focus styles, and reduced-motion support
-- **Vanilla JavaScript** — browser-side form validation, selection checks, and demo feedback
+- **Vanilla JavaScript** — accessible mobile navigation, browser-side form validation, selection checks, animations, and demo feedback
 - **Browser localStorage** — stores the applicant's name and selected pet in the current browser
 
 No framework, package manager, build tool, or external JavaScript dependency is required.
@@ -56,6 +58,7 @@ Pet-adoption/
 ├── project4.html
 ├── project5.html
 ├── style.css
+├── app.js
 ├── project.css
 ├── project1.css
 ├── project2.css
@@ -70,6 +73,9 @@ Pet-adoption/
 ├── dogg.jpeg
 ├── rabbit1.jpeg
 ├── vet.jpeg
+├── .github/workflows/website-checks.yml
+├── scripts/check_links.py
+├── scripts/check_accessibility.py
 ├── .nojekyll
 └── README.md
 ```
@@ -104,7 +110,7 @@ This is a static website and has a root-level `index.html`, so it is suitable fo
 - Integrate a trusted payment provider before accepting donations; never collect card or banking details in a static form.
 - Replace placeholder contact information and verify veterinary clinic details before publication.
 - Add persistent pet listings, search/filtering, and individual pet profiles.
-- Add automated accessibility and responsive-layout testing.
+- Continue expanding automated accessibility and responsive-layout testing (link and accessibility smoke checks run in GitHub Actions).
 - Capture and commit genuine browser screenshots in a `docs/screenshots/` folder.
 
 ## Author
