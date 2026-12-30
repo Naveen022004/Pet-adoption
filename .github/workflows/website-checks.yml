@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   validate:
-    name: Validate local website links
+    name: Validate website links and accessibility
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -23,3 +23,5 @@ jobs:
           python-version: "3.x"
       - name: Check local links, assets, and anchors
         run: python scripts/check_links.py
+      - name: Run accessibility smoke checks
+        run: python scripts/check_accessibility.py
