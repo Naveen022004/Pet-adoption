@@ -5,5 +5,6 @@
 <a class="skip-link" href="#main-content">Skip to content</a>
 <nav aria-label="Primary navigation"><a href="index.html">Home</a><a href="project1.html">Adoption</a><a href="project2.html">Choose Pet</a><a href="project3.html">Donation</a><a class="active" aria-current="page" href="project4.html">Contact</a><a href="project5.html">Consultation</a></nav>
 <main id="main-content" class="container"><div class="card"><h1>Contact Us</h1><p>Have a question about adoption? Send us a message.</p><p><strong>Email:</strong> <a href="mailto:petadoption@example.com">petadoption@example.com</a></p><p><strong>Phone:</strong> +91 00000 00000</p></div><div class="card"><h2>Send Message</h2><form id="contactForm" class="form"><label for="contactName">Your name</label><input id="contactName" type="text" autocomplete="name" required><label for="contactEmail">Your email</label><input id="contactEmail" type="email" autocomplete="email" required><label for="contactMessage">Your message</label><textarea id="contactMessage" required></textarea><button class="btn" type="submit">Send Message</button></form><div id="message" class="message" role="status" aria-live="polite"></div></div></main>
-<script>document.getElementById('contactForm').addEventListener('submit',function(e){e.preventDefault();const m=document.getElementById('message');m.style.display='block';m.textContent='Thank you! Your message has been received in this demo.';this.reset()});</script>
+
+<script src="app.js" defer></script>
 </body></html>

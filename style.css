@@ -1,19 +1,69 @@
+/* Paws & Homes — responsive visual system */
+:root{--forest:#174b3a;--leaf:#2f8f6b;--mint:#dff4e9;--cream:#fffaf2;--ink:#23352e;--muted:#64766c;--line:#d6e4dc;--sun:#f4a261;--shadow:0 18px 45px rgba(23,75,58,.11);--radius:22px}
 *{box-sizing:border-box}
-:root{--green:#2f8f6b;--green-dark:#174b3a;--green-hover:#246f54;--surface:#fff;--bg:#f5faf7;--border:#cbd8d3;--text:#243238;--muted:#60736c;--focus:#f4a261}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--text);background:var(--bg);line-height:1.6}
-a{color:var(--green-dark)}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:14px;background:rgba(255,255,255,.98);box-shadow:0 3px 14px rgba(0,0,0,.12);position:sticky;top:0;z-index:10}
-nav a{color:var(--green-dark);text-decoration:none;font-weight:700;padding:10px 16px;border-radius:22px;transition:background .2s,color .2s}
-nav a:hover,nav a.active{background:var(--green);color:#fff}
-.hero{min-height:calc(100vh - 70px);display:flex;align-items:center;justify-content:center;text-align:center;padding:40px 20px;background:linear-gradient(rgba(15,55,43,.58),rgba(15,55,43,.58)),url('dog2.jpg') center/cover no-repeat}
-.hero-card{max-width:760px;padding:45px 30px;background:rgba(255,255,255,.95);border-radius:24px;box-shadow:0 15px 40px rgba(0,0,0,.2)}
-h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.15;margin:.2em 0;color:var(--green-dark)}
-h2{color:var(--green-dark)}
-.container{width:min(1100px,92%);margin:35px auto}.card{background:var(--surface);padding:28px;border-radius:18px;box-shadow:0 6px 24px rgba(0,0,0,.09);margin-bottom:24px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
-.pet-card{background:var(--surface);border-radius:18px;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.1);padding-bottom:20px}.pet-card img{display:block;width:100%;height:190px;object-fit:cover}.pet-card h3,.pet-card p,.pet-card label{margin:10px 18px;display:block}
-.form{display:grid;gap:14px}.form input,.form select,.form textarea{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:10px;font:inherit;background:#fff}.form textarea{min-height:120px;resize:vertical}.form label{font-weight:600}.btn{display:inline-block;border:0;background:var(--green);color:#fff;padding:12px 22px;border-radius:10px;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}.btn:hover{background:var(--green-hover)}
-.message{margin-top:14px;padding:12px;border-radius:10px;background:#e4f5ed;color:var(--green-dark);display:none}.info-list{padding-left:20px}.footer{text-align:center;padding:25px;color:var(--muted)}.notice{font-size:.9rem;color:#6b7773}.skip-link{position:absolute;left:-9999px;top:8px;padding:10px;background:#fff;color:var(--green-dark);z-index:100}.skip-link:focus{left:8px}
-@media(max-width:600px){nav{position:static;padding:10px 8px}nav a{padding:8px 10px;font-size:.9rem}.hero-card{padding:30px 18px}.container{width:94%}.pet-card img{height:170px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:linear-gradient(180deg,#f6fbf7 0%,#fffaf4 100%);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;overflow-x:hidden}
+img{max-width:100%}
+a{color:var(--forest);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 18px;background:rgba(255,255,255,.9);border-bottom:1px solid rgba(214,228,220,.8);backdrop-filter:blur(16px);box-shadow:0 5px 22px rgba(25,68,48,.07)}
+nav a{display:inline-flex;align-items:center;padding:10px 15px;border-radius:999px;color:var(--forest);font-size:.94rem;font-weight:750;text-decoration:none;transition:background .22s,color .22s,transform .22s}
+nav a:hover,nav a.active{background:var(--leaf);color:white;transform:translateY(-2px)}
+.nav-toggle{display:none;border:1px solid var(--line);border-radius:12px;background:white;color:var(--forest);padding:9px 12px;font-size:1.1rem;font-weight:800}
+.hero{position:relative;isolation:isolate;min-height:min(780px,calc(100svh - 65px));display:grid;place-items:center;padding:clamp(35px,7vw,90px) 22px;background:linear-gradient(110deg,rgba(9,45,33,.72),rgba(20,91,62,.3)),url("dog2.jpg") center 42%/cover no-repeat;overflow:hidden}
+.hero:after{content:"";position:absolute;z-index:-1;inset:auto -5% -75px;height:160px;background:var(--bg,#f6fbf7);border-radius:50% 50% 0 0/35% 35% 0 0;opacity:.96}
+.hero-card{position:relative;max-width:800px;padding:clamp(30px,5vw,62px);border:1px solid rgba(255,255,255,.55);border-radius:30px;background:rgba(255,255,255,.91);backdrop-filter:blur(14px);box-shadow:0 24px 70px rgba(0,0,0,.2);animation:rise-in .85s cubic-bezier(.2,.7,.2,1) both}
+.hero-card h1{font-size:clamp(2.5rem,7vw,5.4rem);letter-spacing:-.045em;max-width:700px}
+.hero-card p{max-width:650px;font-size:clamp(1rem,2vw,1.2rem);color:#4c6257}
+h1,h2,h3{color:var(--forest);line-height:1.18;letter-spacing:-.02em}
+h1{font-size:clamp(2rem,4.5vw,3.4rem);margin:.2em 0 .55em}
+h2{font-size:clamp(1.35rem,2.6vw,1.9rem)}
+.container{width:min(1120px,calc(100% - 36px));margin:clamp(28px,5vw,60px) auto}
+.container>h1,.container>p{text-align:center}
+.card{margin:0 0 24px;padding:clamp(22px,3.5vw,36px);border:1px solid rgba(214,228,220,.85);border-radius:var(--radius);background:rgba(255,255,255,.94);box-shadow:var(--shadow)}
+.card p{color:#50665a}
+.info-list{padding-left:1.3rem}.info-list li{padding:5px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:22px}
+.pet-card{position:relative;min-width:0;padding:0 0 22px;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 9px 28px rgba(23,75,58,.08);transition:transform .28s,box-shadow .28s,border-color .28s}
+.pet-card:hover{transform:translateY(-7px);box-shadow:0 18px 38px rgba(23,75,58,.15)}
+.pet-card.selected{border:2px solid var(--leaf);box-shadow:0 0 0 4px rgba(47,143,107,.13),var(--shadow)}
+.pet-card img{display:block;width:100%;height:205px;object-fit:cover;transition:transform .45s}
+.pet-card:hover img{transform:scale(1.045)}
+.pet-card h2{margin:18px 20px 10px}.pet-card label{display:block;margin:12px 20px;font-weight:700}
+.pet-card select{width:100%;margin-top:7px}
+.form{display:grid;gap:12px;max-width:720px}
+.form label{font-weight:700;color:var(--forest)}
+.form input,.form select,.form textarea,.pet-card select{width:100%;min-height:46px;padding:11px 14px;border:1px solid #c8d9cf;border-radius:12px;background:#fff;color:var(--ink);font:inherit;transition:border-color .2s,box-shadow .2s}
+.form input:focus,.form select:focus,.form textarea:focus,.pet-card select:focus{border-color:var(--leaf);box-shadow:0 0 0 4px rgba(47,143,107,.12);outline:0}
+.form textarea{min-height:130px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:fit-content;max-width:100%;margin-top:8px;padding:13px 23px;border:0;border-radius:999px;background:linear-gradient(135deg,#359a70,#1d684b);color:white;font:inherit;font-weight:800;text-decoration:none;cursor:pointer;box-shadow:0 9px 22px rgba(47,143,107,.22);transition:transform .22s,box-shadow .22s,filter .22s}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.05);box-shadow:0 14px 28px rgba(47,143,107,.3)}
+.btn:active{transform:translateY(0)}
+.message{display:none;margin-top:16px;padding:14px 16px;border:1px solid #b8dfc8;border-radius:12px;background:#e8f7ee;color:#174b3a;font-weight:650}
+.notice{padding:13px 16px;border-left:4px solid var(--sun);border-radius:10px;background:#fff5e8;color:#69451f}
+.footer{margin-top:60px;padding:28px 20px;background:var(--forest);color:#e9fff1;text-align:center}
+.footer a{color:#b8f5d0}
+.skip-link{position:absolute;z-index:100;top:8px;left:-9999px;padding:10px 14px;border-radius:8px;background:white;color:var(--forest)}
+.skip-link:focus{left:8px}
+.scroll-progress{position:fixed;z-index:60;top:0;left:0;width:0;height:4px;background:linear-gradient(90deg,#2f8f6b,#f4a261)}
+.back-top{position:fixed;right:20px;bottom:20px;z-index:40;width:48px;height:48px;border:0;border-radius:50%;background:var(--forest);color:#fff;font-size:1.25rem;box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(12px);transition:.25s}
+.back-top.visible{opacity:1;pointer-events:auto;transform:translateY(0)}
+[data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+[data-reveal].is-visible{opacity:1;transform:translateY(0)}
+@keyframes rise-in{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:760px){
+ nav{justify-content:flex-end;padding:9px 14px}
+ .nav-toggle{display:inline-flex}
+ nav .nav-links{display:none;position:absolute;top:calc(100% + 7px);left:12px;right:12px;flex-direction:column;align-items:stretch;padding:10px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.98);box-shadow:var(--shadow)}
+ nav.menu-open .nav-links{display:flex;animation:rise-in .2s ease both}
+ nav .nav-links a{width:100%;justify-content:flex-start}
+ .hero{min-height:650px;min-height:min(760px,calc(100svh - 55px))}
+ .container{width:calc(100% - 24px)}
+ .pet-card img{height:190px}
+ .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ [data-reveal]{opacity:1;transform:none}
+}
